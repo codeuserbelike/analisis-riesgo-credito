@@ -1,0 +1,22 @@
+# Entorno virtual y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Datos crudos y bases de datos generadas
+data/raw/*.csv
+output/*.db
+output/*.xlsx
+
+# Notebooks temporales
+.ipynb_checkpoints/
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

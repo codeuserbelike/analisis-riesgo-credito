@@ -1,0 +1,130 @@
+{
+  "institucion": "Financiera Caribe Digital (Datos 100% sintéticos)",
+  "kpis": {
+    "creditos_activos": 7272,
+    "saldo_cartera_cop": 119752089600.0,
+    "saldo_par30_cop": 12371574400.0,
+    "saldo_par90_cop": 9975888900.0,
+    "par30_pct": 10.33,
+    "par90_pct": 8.33,
+    "perdida_esperada_cop": 6925849039.0,
+    "perdida_esperada_pct": 5.78,
+    "tasa_ea_promedio_pct": 23.52
+  },
+  "peor_cosecha_mob_referencia": {
+    "mob": 12,
+    "origination_month": "2025-03",
+    "par30_pct": 12.04
+  },
+  "por_producto": [
+    {
+      "product_type": "Microcrédito",
+      "n_creditos": 1337,
+      "saldo_cop": 3642057100.0,
+      "participacion_pct": 3.04,
+      "par30_pct": 42.09,
+      "par90_pct": 37.15,
+      "perdida_esperada_cop": 1071107980.0,
+      "tasa_ea_promedio_pct": 35.4
+    },
+    {
+      "product_type": "Consumo",
+      "n_creditos": 2588,
+      "saldo_cop": 25215422800.0,
+      "participacion_pct": 21.06,
+      "par30_pct": 12.87,
+      "par90_pct": 10.33,
+      "perdida_esperada_cop": 2110211690.0,
+      "tasa_ea_promedio_pct": 22.88
+    },
+    {
+      "product_type": "Libre Inversión",
+      "n_creditos": 2050,
+      "saldo_cop": 37675954700.0,
+      "participacion_pct": 31.46,
+      "par30_pct": 9.56,
+      "par90_pct": 7.41,
+      "perdida_esperada_cop": 2235545180.0,
+      "tasa_ea_promedio_pct": 20.91
+    },
+    {
+      "product_type": "Vehículo",
+      "n_creditos": 1297,
+      "saldo_cop": 53218655000.0,
+      "participacion_pct": 44.44,
+      "par30_pct": 7.5,
+      "par90_pct": 6.06,
+      "perdida_esperada_cop": 1508984188.0,
+      "tasa_ea_promedio_pct": 16.67
+    }
+  ],
+  "por_bucket": [
+    {
+      "delinquency_bucket": "Al día (0 días)",
+      "n_creditos": 6438,
+      "saldo_cop": 104523191700,
+      "participacion_pct": 87.28
+    },
+    {
+      "delinquency_bucket": "Mora 1-30",
+      "n_creditos": 195,
+      "saldo_cop": 2857323500,
+      "participacion_pct": 2.39
+    },
+    {
+      "delinquency_bucket": "Mora 31-60",
+      "n_creditos": 63,
+      "saldo_cop": 777004000,
+      "participacion_pct": 0.65
+    },
+    {
+      "delinquency_bucket": "Mora 61-90",
+      "n_creditos": 84,
+      "saldo_cop": 1618681500,
+      "participacion_pct": 1.35
+    },
+    {
+      "delinquency_bucket": "Cartera castigada (>90)",
+      "n_creditos": 492,
+      "saldo_cop": 9975888900,
+      "participacion_pct": 8.33
+    }
+  ],
+  "roll_rates_pct": {
+    "Al día (0 días)": {
+      "Al día (0 días)": 97.56,
+      "Mora 1-30": 2.44,
+      "Mora 31-60": 0.0,
+      "Mora 61-90": 0.0,
+      "Cartera castigada (>90)": 0.0
+    },
+    "Mora 1-30": {
+      "Al día (0 días)": 50.72,
+      "Mora 1-30": 24.23,
+      "Mora 31-60": 25.04,
+      "Mora 61-90": 0.0,
+      "Cartera castigada (>90)": 0.0
+    },
+    "Mora 31-60": {
+      "Al día (0 días)": 15.89,
+      "Mora 1-30": 0.0,
+      "Mora 31-60": 20.16,
+      "Mora 61-90": 63.75,
+      "Cartera castigada (>90)": 0.2
+    },
+    "Mora 61-90": {
+      "Al día (0 días)": 8.42,
+      "Mora 1-30": 0.0,
+      "Mora 31-60": 0.0,
+      "Mora 61-90": 15.72,
+      "Cartera castigada (>90)": 75.87
+    },
+    "Cartera castigada (>90)": {
+      "Al día (0 días)": 0.0,
+      "Mora 1-30": 0.0,
+      "Mora 31-60": 0.0,
+      "Mora 61-90": 4.56,
+      "Cartera castigada (>90)": 95.44
+    }
+  }
+}
