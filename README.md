@@ -1,4 +1,6 @@
-# Análisis de Riesgo de Crédito, Morosidad y Cosechas
+﻿# Análisis de Riesgo de Crédito, Morosidad y Cosechas
+
+[![CI](https://github.com/codeuserbelike/analisis-riesgo-credito/actions/workflows/ci.yml/badge.svg)](https://github.com/codeuserbelike/analisis-riesgo-credito/actions/workflows/ci.yml)
 
 Proyecto integral de analítica de riesgo crediticio construido sobre una cartera **100% sintética** de la entidad ficticia **Financiera Caribe Digital** (*8,000 créditos, 6,000 clientes y 126,530 registros mensuales de desempeño*).
 
@@ -144,3 +146,4 @@ analisis-riesgo-credito/
 - Implementar un modelo predictivo de probabilidad de incumplimiento (`PD` a 12 meses) con regresión logística o *Gradient Boosting* sobre variables de originación.
 - Incorporar pruebas de estrés macroeconómico (impacto en `PAR30` y `EL` ante incrementos de tasas o desempleo).
 - Conectar el esquema SQL a un tablero interactivo en **Power BI** o **Streamlit** para seguimiento mensual de cosechas.
+
