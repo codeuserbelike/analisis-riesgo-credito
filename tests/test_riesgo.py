@@ -8,6 +8,11 @@ import numpy as np
 import openpyxl
 import pandas as pd
 
+from app.dashboard import (
+    apply_filters_and_stress,
+    compute_city_summary,
+    load_risk_data_uncached,
+)
 from src.analysis import (
     compute_bucket_distribution,
     compute_portfolio_kpis,
@@ -153,3 +158,88 @@ def test_excel_report_generation(tmp_path: Path) -> None:
         "Matriz de Transición",
         "Top Segmentos en Riesgo",
     ]
+
+
+def test_dashboard_filters_stress_and_city_summary() -> None:
+    """Verifica los helpers de filtrado, sensibilidad LGD y resumen por ciudad del dashboard."""
+    loans = pd.DataFrame(
+        {
+            "loan_id": ["L1", "L2", "L3"],
+            "client_id": ["C1", "C2", "C3"],
+            "product_type": ["Consumo", "Microcrédito", "Vehículo"],
+            "lgd_estimada": [0.65, 0.75, 0.35],
+            "principal_cop": [10_000_000, 5_000_000, 40_000_000],
+            "interest_rate_ea": [0.22, 0.34, 0.16],
+            "term_months": [24, 12, 48],
+            "origination_month": ["2024-01", "2024-02", "2024-03"],
+            "age": [35, 25, 44],
+            "city": ["Bogotá", "Cartagena", "Medellín"],
+            "income_cop": [4_000_000, 1_800_000, 8_000_000],
+            "employment_type": ["Empleado", "Comerciante", "Empleado"],
+            "credit_score_interno": [720, 510, 780],
+            "debt_to_income_ratio": [0.22, 0.48, 0.25],
+        }
+    )
+    payments = pd.DataFrame(
+        {
+            "loan_id": ["L1", "L2", "L3"],
+            "snapshot_month": ["2024-03", "2024-04", "2024-05"],
+            "months_on_book": [2, 2, 2],
+            "installment_cop": [500_000, 480_000, 1_100_000],
+            "paid_cop": [500_000, 0, 1_100_000],
+            "days_past_due": [0, 45, 0],
+            "delinquency_bucket": ["Al día (0 días)", "Mora 31-60", "Al día (0 días)"],
+            "balance_cop": [9_000_000, 5_100_000, 38_000_000],
+        }
+    )
+
+    base = apply_filters_and_stress(
+        loans,
+        payments,
+        selected_products=["Consumo", "Microcrédito"],
+        selected_cities=["Bogotá", "Cartagena"],
+        max_dti=0.50,
+        lgd_multiplier=1.0,
+    )
+    stressed = apply_filters_and_stress(
+        loans,
+        payments,
+        selected_products=["Consumo", "Microcrédito"],
+        selected_cities=["Bogotá", "Cartagena"],
+        max_dti=0.50,
+        lgd_multiplier=1.25,
+    )
+
+    assert base["kpis"] is not None
+    assert base["kpis"]["creditos_activos"] == 2
+    assert stressed["kpis"] is not None
+    assert stressed["kpis"]["perdida_esperada_cop"] > base["kpis"]["perdida_esperada_cop"]
+
+    city_summary = compute_city_summary(base["active_df"])
+    assert set(city_summary["city"]) == {"Bogotá", "Cartagena"}
+    assert abs(city_summary["participacion_pct"].sum() - 100.0) < 0.05
+
+    # Filtro de DTI estricto excluye L2 (DTI 0.48)
+    low_dti = apply_filters_and_stress(
+        loans,
+        payments,
+        selected_products=["Consumo", "Microcrédito"],
+        selected_cities=["Bogotá", "Cartagena"],
+        max_dti=0.30,
+        lgd_multiplier=1.0,
+    )
+    assert low_dti["kpis"] is not None
+    assert low_dti["kpis"]["creditos_activos"] == 1
+    assert low_dti["kpis"]["par30_pct"] == 0.0
+
+
+def test_dashboard_in_memory_fallback(tmp_path: Path) -> None:
+    """Verifica que el dashboard genere datos deterministas si falta el archivo SQLite."""
+    missing_db = tmp_path / "no_existe.db"
+    loans_df, payments_df, source = load_risk_data_uncached(db_path=missing_db)
+    assert "Sintético en memoria" in source
+    assert len(loans_df) > 0
+    assert len(payments_df) > 0
+    assert {"loan_id", "product_type", "city", "lgd_estimada", "debt_to_income_ratio"}.issubset(
+        loans_df.columns
+    )

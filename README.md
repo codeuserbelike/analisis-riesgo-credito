@@ -45,7 +45,7 @@ flowchart LR
 
 ## Stack Tecnológico
 
-- **Lenguaje:** Python 3.14 (`pandas`, `numpy`, `matplotlib`, `openpyxl`)
+- **Lenguaje:** Python 3.14 (`pandas`, `numpy`, `matplotlib`, `openpyxl`, `streamlit`)
 - **Base de datos y SQL:** SQLite (`sqlite3`) por defecto y soporte opcional para PostgreSQL (`SQLAlchemy` + `DATABASE_URL`), con consultas analíticas basadas en **CTEs** y **Window Functions** (`ROW_NUMBER()`, `LAG()`, `SUM() OVER`).
 - **Exploración y Pruebas:** Jupyter Notebook (`nbformat`) y `pytest`.
 
@@ -69,6 +69,24 @@ pytest -v
 ```
 
 *(Opcional)* Para persistir en PostgreSQL en lugar de SQLite, define la variable de entorno `DATABASE_URL` antes de ejecutar `python main.py`.
+
+---
+
+## Dashboard interactivo (Streamlit)
+
+El repositorio incluye un tablero interactivo en `app/dashboard.py` listo para ejecutarse inmediatamente después de clonar (si `output/riesgo_credito.db` aún no existe, genera la cartera sintética reproducible en memoria automáticamente):
+
+```powershell
+streamlit run app/dashboard.py
+```
+
+**Qué puedes explorar en el dashboard:**
+- **Filtros dinámicos en barra lateral:** selección múltiple de productos (`Consumo`, `Libre Inversión`, `Microcrédito`, `Vehículo`), ciudades y umbral máximo de endeudamiento (`DTI`).
+- **Simulación *What-If* de Pérdida Esperada (`EL = PD × LGD × EAD`):** control deslizante de sensibilidad sobre la severidad de pérdida (`LGD`, de `0.50x` a `1.50x`) con impacto inmediato en las tarjetas KPI frente al escenario base.
+- **Tres pestañas analíticas:**
+  1. **Mora por Producto y Ciudad:** barras comparativas de `PAR30`/`PAR90`, distribución de saldo y tablas resumen.
+  2. **Análisis de Cosechas (*Vintage*):** selector interactivo de cosechas de originación (`YYYY-MM`), curvas de `PAR30` por `MOB` y tabla con mapa de calor.
+  3. **Matriz de Transición (*Roll Rates*) y DTI:** mapa de calor de probabilidades mensuales de transición, perfil de riesgo `DTI × Score interno` y top segmentos críticos.
 
 ---
 
@@ -120,6 +138,8 @@ analisis-riesgo-credito/
 ├── requirements.txt                     # Dependencias con versiones fijadas
 ├── README.md                            # Documentación principal
 ├── GUIA_APRENDIZAJE.md                  # Guía de estudio y preguntas de entrevista
+├── app/
+│   └── dashboard.py                     # Dashboard interactivo en Streamlit (KPIs, cosechas, roll rates, estrés LGD)
 ├── docs/img/                            # Gráficos PNG generados (versionados)
 ├── notebooks/
 │   └── 01_exploracion_riesgo_credito.ipynb  # Notebook exploratorio ejecutado
@@ -145,5 +165,5 @@ analisis-riesgo-credito/
 
 - Implementar un modelo predictivo de probabilidad de incumplimiento (`PD` a 12 meses) con regresión logística o *Gradient Boosting* sobre variables de originación.
 - Incorporar pruebas de estrés macroeconómico (impacto en `PAR30` y `EL` ante incrementos de tasas o desempleo).
-- Conectar el esquema SQL a un tablero interactivo en **Power BI** o **Streamlit** para seguimiento mensual de cosechas.
+- Desplegar el dashboard de Streamlit en Streamlit Community Cloud o conectar el esquema SQL a **Power BI** para seguimiento mensual automatizado.
 
